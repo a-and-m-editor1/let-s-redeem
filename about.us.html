@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/jpg" href="6efc7e3b-be63-45f2-811e-b52487a94b8d.jpg">
+<title>𝐀&amp;M ᗴᗪIToᖇ | About Us</title>
+<link rel="stylesheet" href="style-let's.redeem.css">
+<style>
+    /* Facebook Button Styling */
+    .fb-btn {
+        display: inline-block;
+        background-color: #1877F2;
+        color: #ffffff;
+        padding: 12px 24px;
+        font-size: 16px;
+        font-weight: bold;
+        text-decoration: none;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        margin-top: 10px;
+    }
+
+    .fb-btn:hover {
+        background-color: #166FE5;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(24, 119, 242, 0.3);
+    }
+
+    .fb-btn:active {
+        transform: translateY(0);
+    }
+</style>
+</head>
+<body>
+
+<div class="container" style="max-width: 550px; text-align: center;">
+    <h1>About 𝐀&amp;M ᗴᗪIToᖇ</h1>
+    
+    <div class="about-content" style="margin: 20px 0; line-height: 1.6; text-align: left;">
+        <p>Welcome to <strong>𝐀&amp;M ᗴᗪIToᖇ</strong>! We provide exclusive rewards, redeemable secret codes, and premium community tools for our members.</p>
+        
+        <h3>⚡ Features:</h3>
+        <ul>
+            <li>Instant Redeem Code Generator</li>
+            <li>Sells Discord Servers, Photos &amp; Names, or Nicknames at Very Good Prices</li>
+            <li>The Best Profile Photos &amp; Nicknames for Boys and Girls</li>
+        </ul>
+
+        <h3>What Are You Waiting For?</h3>
+        <p>Text Us Right Now On Facebook!</p>
+        
+        <!-- Facebook Button -->
+        <div style="text-align: center; margin: 15px 0;">
+            <a href="https://www.facebook.com/share/19DtkSPUYg/" target="_blank" class="fb-btn">
+                📘 Join Our Facebook Page
+            </a>
+        </div>
+    </div>
+
+    <!-- Dynamic Action Buttons -->
+    <div id="actionButtons" style="display: flex; gap: 10px; justify-content: center; margin-top: 25px;">
+        <a href="let's.redeem.html"><button style="background-color: #4CAF50;">Go to Redeem Page</button></a>
+        <a href="login.html" id="authLink"><button id="authBtn">Login</button></a>
+    </div>
+</div>
+
+<!-- Firebase SDKs -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+  // Your Web App's Firebase Configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyAL4i7uwQNtPJ6BYMVSy6Mq2OVdBPm5rEA",
+    authDomain: "aanda-editor.firebaseapp.com",
+    projectId: "aanda-editor",
+    storageBucket: "aanda-editor.firebasestorage.app",
+    messagingSenderId: "191575031458",
+    appId: "1:191575031458:web:947de00a23cac3f507e1fb",
+    measurementId: "G-8YM7P9HDLL"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  const authBtn = document.getElementById("authBtn");
+  const authLink = document.getElementById("authLink");
+
+  // Update button dynamically based on user state
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      authBtn.innerText = "Sign Out";
+      authBtn.style.backgroundColor = "#f44336";
+      authLink.href = "#";
+      authBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        signOut(auth).then(() => {
+          window.location.reload();
+        });
+      });
+    } else {
+      authBtn.innerText = "Login";
+      authLink.href = "login.html";
+    }
+  });
+</script>
+
+</body>
+</html>
