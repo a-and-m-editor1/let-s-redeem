@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>𝐀&amp;𝐌 ᗴᗪIToᖇ | Let's Redeem !</title>
+<link rel="stylesheet" href="style-let's.redeem.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Let's Redeem !</h1>
+
+    <!-- Redeem Code Generator -->
+    <button onclick="generateNickname()">Give Me The Redeem Code</button>
+    <p id="codes"></p>
+
+    <!-- Discord Server Code Redemption -->
+    <div class="input-group">
+        <input type="text" id="serverInput" placeholder="Enter Discord Server Code...">
+        <button onclick="generateServer()">Redeem Server Code</button>
+    </div>
+    <p id="server"></p>
+
+    <!-- Sign Out Button -->
+    <button id="logoutBtn" style="margin-top: 20px; background-color: #f44336; color: white;">Sign Out</button>
+</div>
+
+<!-- Firebase Modular SDKs -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics.js";
+
+  // Your Web App's Firebase Configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyAL4i7uwQNtPJ6BYMVSy6Mq2OVdBPm5rEA",
+    authDomain: "aanda-editor.firebaseapp.com",
+    projectId: "aanda-editor",
+    storageBucket: "aanda-editor.firebasestorage.app",
+    messagingSenderId: "191575031458",
+    appId: "1:191575031458:web:947de00a23cac3f507e1fb",
+    measurementId: "G-8YM7P9HDLL"
+  };
+
+  // Initialize Firebase & Analytics
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+  const auth = getAuth(app);
+
+  // Auth Protection: If user is not logged in -> redirect to login.html
+  onAuthStateChanged(auth, (user) => {
+    if (!user) {
+      window.location.href = "login.html";
+    }
+  });
+
+  // Handle Logout
+  document.getElementById("logoutBtn")?.addEventListener("click", () => {
+    signOut(auth).then(() => {
+      window.location.href = "login.html";
+    });
+  });
+</script>
+
+<script src="redeem.js"></script>
+</body>
+</html>
